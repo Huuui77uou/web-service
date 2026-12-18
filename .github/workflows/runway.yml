@@ -17,7 +17,7 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keygen -t ed25519 -f ~/.ssh/id_rsa -N "" -C "github-actions-web-service"
       - name: Setup Runway
-        uses: hostwithquantum/setup-runway@v1
+        uses: hostwithquantum/setup-runway@v1.10.1
         with:
           api-key: ${{ secrets.RUNWAY_API_KEY }}
           application: web-service
