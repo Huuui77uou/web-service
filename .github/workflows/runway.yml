@@ -1,0 +1,33 @@
+name: Deploy to Runway
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generate SSH key for Runway
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keygen -t ed25519 -f ~/.ssh/id_rsa -N "" -C "github-actions-web-service"
+      - name: Setup Runway
+        uses: hostwithquantum/setup-runway@v1
+        with:
+          api-key: ${{ secrets.RUNWAY_API_KEY }}
+          application: web-service
+          add-key: true
+          setup-ssh: true
+      - name: Configure environment
+        run: runway app config set -y APP_ID=5e401b33-6ee1-4907-a05e-ff664921343a APP_ROUTE=/api
+      - name: Deploy
+        run: runway app deploy
+      - name: Show app info
+        run: |
+          runway app show || true
+          runway app config || true
